@@ -1,0 +1,40 @@
+# Environment variables\
+.env\
+.env.*\
+!.env.example\
+\
+# Credentials and secrets\
+**/credentials.json\
+**/secrets/**\
+**/*.pem\
+**/*.key\
+\
+# Database backups and real data\
+**/database-dumps/**\
+**/backups/**\
+**/private-data/**\
+**/production-data/**}
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Cache
+.cache/
+.vite/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Sensitive data
+**/secrets/
+**/private-data/
+**/database-dumps/
+**/backups/
