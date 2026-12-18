@@ -1,3 +1,34 @@
 ---
+description: Security and safety rules for all project changes
 alwaysApply: true
 ---
+
+# Security and Safety Rules
+
+## Sensitive Information
+- Never expose API keys, passwords, tokens, or credentials.
+- Never intentionally read, modify, or print .env files.
+- Do not expose real user names, emails, addresses, or personal information in logs, examples, or generated documentation.
+- Use mock data for testing and examples.
+
+## Code Changes
+- Do not modify authentication, authorization, or security-related logic without explicit approval.
+- Do not introduce security vulnerabilities or weaken existing protections.
+- Do not remove existing validation or access controls.
+
+## Terminal and Dependencies
+- Explain potentially destructive commands before executing them.
+- Do not delete files or directories without approval.
+- Do not install, remove, or upgrade dependencies without approval.
+
+## Project Scope
+- Preserve the existing JavaScript implementation.
+- Do not migrate to TypeScript without approval.
+- Do not modify backend files during frontend-only tasks.
+- Do not change project architecture or build tooling without approval.
+
+## Workflow
+- Analyze before implementing.
+- Explain the proposed changes before making significant modifications.
+- Keep changes focused and minimal.
+- Review all changes and report potential security concerns.
