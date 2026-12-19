@@ -17,11 +17,17 @@ const HomeScreen = () => {
       {!keyword ? (
         <ProductCarousel />
       ) : (
-        <Link to="/" className="btn btn-light my-4">
-          Go Back
+        <Link to="/" className="back-link">
+          Back to products
         </Link>
       )}
-      <h1>Latest Products</h1>
+
+      <div className="page-header">
+        <div>
+          <p className="page-kicker">{keyword ? "Search results" : "Shop"}</p>
+          <h1>{keyword ? `Results for “${keyword}”` : "Latest Products"}</h1>
+        </div>
+      </div>
 
       {isLoading ? (
         <Loader />
@@ -29,16 +35,14 @@ const HomeScreen = () => {
         <Message variant="danger">{error?.data?.message || error.error}</Message>
       ) : (
         <>
-          <Row>
+          <Row className="product-grid">
             {data.products.map((product) => (
-              <Col key={product._id} sm={12} md={6} lg={4} xl={3}>
+              <Col key={product._id} xs={6} md={4} lg={3}>
                 <Product product={product} />
               </Col>
             ))}
           </Row>
-          <Row>
-            <Paginate pages={data.pages} page={data.page} keyword={keyword} />
-          </Row>
+          <Paginate pages={data.pages} page={data.page} keyword={keyword} />
         </>
       )}
     </>

@@ -1,11 +1,16 @@
+import { useEffect } from "react";
 import { Pagination } from "react-bootstrap";
 
 import { LinkContainer } from "react-router-bootstrap";
 
 const Paginate = ({ pages, page, isAdmin = false, keyword = "" }) => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [page]);
+
   return (
     pages > 1 && (
-      <Pagination>
+      <Pagination className="justify-content-center">
         {[
           ...Array(pages)
             .keys()

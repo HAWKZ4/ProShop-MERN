@@ -106,91 +106,96 @@ const OrderScreen = () => {
     <Message variant="danger">error</Message>
   ) : (
     <>
-      <h1>Order {order._id}</h1>
-      <Row>
-        <Col md={8}>
-          <ListGroup variant="flush">
-            <ListGroup.Item>
-              <h2>Shipping</h2>
-              <p>
-                <strong>Name: </strong> {order.user.name}
-              </p>
-              <p>
-                <strong>Email: </strong> {order.user.email}
-              </p>
-              <p>
-                <strong>Address: </strong>
-                {order.shippingAddress.address}, {""}
-                {order.shippingAddress.city}, {""}
-                {order.shippingAddress.postalCode}, {""}
-                {order.shippingAddress.coutnry}, {""}
-              </p>
-              {order.isDelivered ? (
-                <Message variant="success">Delivered On {order.deliveredAt}</Message>
-              ) : (
-                <Message variant="danger">Not Delivered</Message>
-              )}
-            </ListGroup.Item>
+      <div className="page-header">
+        <div>
+          <p className="page-kicker">Order details</p>
+          <h1>Order {order._id}</h1>
+        </div>
+      </div>
+      <Row className="g-4">
+        <Col lg={8}>
+          <div className="order-panel">
+            <ListGroup variant="flush">
+              <ListGroup.Item>
+                <h2>Shipping</h2>
+                <p>
+                  <strong>Name: </strong> {order.user.name}
+                </p>
+                <p>
+                  <strong>Email: </strong> {order.user.email}
+                </p>
+                <p>
+                  <strong>Address: </strong>
+                  {order.shippingAddress.address}, {""}
+                  {order.shippingAddress.city}, {""}
+                  {order.shippingAddress.postalCode}, {""}
+                  {order.shippingAddress.coutnry}, {""}
+                </p>
+                {order.isDelivered ? (
+                  <Message variant="success">Delivered On {order.deliveredAt}</Message>
+                ) : (
+                  <Message variant="danger">Not Delivered</Message>
+                )}
+              </ListGroup.Item>
 
-            <ListGroup.Item>
-              <h2>Payment Method</h2>
+              <ListGroup.Item>
+                <h2>Payment Method</h2>
 
-              <p>
-                <strong>Payment:</strong>
-                {order.paymentMethod}
-              </p>
-              {order.isPaid ? (
-                <Message variant="success">Paid on {order.paidAt}</Message>
-              ) : (
-                <Message variant="danger">Not Paid</Message>
-              )}
-            </ListGroup.Item>
+                <p>
+                  <strong>Payment: </strong>
+                  {order.paymentMethod}
+                </p>
+                {order.isPaid ? (
+                  <Message variant="success">Paid on {order.paidAt}</Message>
+                ) : (
+                  <Message variant="danger">Not Paid</Message>
+                )}
+              </ListGroup.Item>
 
-            <ListGroup.Item>
-              {order.orderItems.map((item, index) => (
-                <ListGroup.Item key={index}>
-                  <Row>
-                    <Col md={1}>
+              <ListGroup.Item>
+                <h2>Order Items</h2>
+                {order.orderItems.map((item, index) => (
+                  <Row className="order-item align-items-center g-3" key={index}>
+                    <Col xs={3} md={2}>
                       <Image src={item.image} alt={item.name} fluid rounded />
                     </Col>
-                    <Col>
-                      <Link to={`/product/${item.product}`}>{item.name}</Link>
+                    <Col xs={9} md={6}>
+                      <Link to={`/product/${item.product}`} className="order-item-name">
+                        {item.name}
+                      </Link>
                     </Col>
-                    <Col md={4}>
+                    <Col md={4} className="text-md-end">
                       {item.qty} x ${item.price} = ${item.qty * item.price}
                     </Col>
                   </Row>
-                </ListGroup.Item>
-              ))}
-            </ListGroup.Item>
-          </ListGroup>
+                ))}
+              </ListGroup.Item>
+            </ListGroup>
+          </div>
         </Col>
-        <Col md={4}>
-          <Card>
+        <Col lg={4}>
+          <Card className="summary-card">
             <ListGroup variant="flush">
               <ListGroup.Item>
                 <h2>Order Summary</h2>
               </ListGroup.Item>
               <ListGroup.Item>
-                <Row>
-                  <Col>Items:</Col>
-                  <Col>${order.itemsPrice}</Col>
-                </Row>
-
-                <Row>
-                  <Col>Shipping:</Col>
-                  <Col>${order.shippingPrice}</Col>
-                </Row>
-
-                <Row>
-                  <Col>Tax:</Col>
-                  <Col>${order.taxPrice}</Col>
-                </Row>
-
-                <Row>
-                  <Col>Total:</Col>
-                  <Col>${order.totalPrice}</Col>
-                </Row>
+                <div className="summary-row mb-2">
+                  <span>Items</span>
+                  <span>${order.itemsPrice}</span>
+                </div>
+                <div className="summary-row mb-2">
+                  <span>Shipping</span>
+                  <span>${order.shippingPrice}</span>
+                </div>
+                <div className="summary-row mb-2">
+                  <span>Tax</span>
+                  <span>${order.taxPrice}</span>
+                </div>
+                <div className="summary-row summary-total">
+                  <span>Total</span>
+                  <span>${order.totalPrice}</span>
+                </div>
               </ListGroup.Item>
               {!order.isPaid && (
                 <ListGroup.Item>
@@ -198,7 +203,7 @@ const OrderScreen = () => {
                   {isPending ? (
                     <Loader />
                   ) : (
-                    <div>
+                    <div className="paypal-box">
                       {/* For Testing Purposes */}
                       {/* <Button onClick={onApproveTest} style={{ marginBottom: "10px" }}>
                         Test Pay Order
@@ -218,7 +223,7 @@ const OrderScreen = () => {
 
               {userInfo && userInfo.isAdmin && order.isPaid && !order.isDelivered && (
                 <ListGroup.Item>
-                  <Button type="button" className="btn btn-block" onClick={deliverOrderHandler}>
+                  <Button type="button" className="w-100" onClick={deliverOrderHandler}>
                     Mark As Delivered
                   </Button>
                 </ListGroup.Item>

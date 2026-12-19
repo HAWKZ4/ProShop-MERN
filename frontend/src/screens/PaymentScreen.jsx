@@ -28,11 +28,12 @@ const PaymentScreen = () => {
   };
 
   return (
-    <FormContainer>
+    <>
       <CheckoutSteps step1 step2 step3 />
+      <FormContainer>
       <h1>Payment Method</h1>
       <Form onSubmit={submitHandler}>
-        <Form.Group>
+        <Form.Group className="mb-4">
           <Form.Label as="legend">Select Method</Form.Label>
           <Col>
             <Form.Check
@@ -47,11 +48,12 @@ const PaymentScreen = () => {
             ></Form.Check>
           </Col>
         </Form.Group>
-        <Button type="submit" variant="primary" className="my-1">
+        <Button type="submit" variant="primary" className="w-100">
           Continue
         </Button>
       </Form>
-    </FormContainer>
+      </FormContainer>
+    </>
   );
 };
 

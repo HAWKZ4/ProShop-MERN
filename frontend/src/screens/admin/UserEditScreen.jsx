@@ -41,8 +41,8 @@ const UserEditScreen = () => {
 
   return (
     <>
-      <Link to="/admin/userlist" className="btn btn-light my-3">
-        Go Back
+      <Link to="/admin/userlist" className="back-link">
+        Back to users
       </Link>
       <FormContainer>
         <h1>Edit User</h1>
@@ -53,7 +53,7 @@ const UserEditScreen = () => {
           <Message variant="danger">{error}</Message>
         ) : (
           <Form onSubmit={submitHandler}>
-            <Form.Group controlId="name" className="my-2">
+            <Form.Group controlId="name" className="mb-3">
               <Form.Label>Name</Form.Label>
               <Form.Control
                 type="text"
@@ -63,7 +63,7 @@ const UserEditScreen = () => {
               ></Form.Control>
             </Form.Group>
 
-            <Form.Group controlId="email" className="my-2">
+            <Form.Group controlId="email" className="mb-3">
               <Form.Label>Email</Form.Label>
               <Form.Control
                 type="email"
@@ -73,7 +73,7 @@ const UserEditScreen = () => {
               ></Form.Control>
             </Form.Group>
 
-            <Form.Group controlId="isAdmin" className="my-2">
+            <Form.Group controlId="isAdmin" className="mb-4">
               <Form.Check
                 type="checkbox"
                 label="Is Admin"
@@ -82,7 +82,7 @@ const UserEditScreen = () => {
               ></Form.Check>
             </Form.Group>
 
-            <Button type="submit" variant="primary" className="my-2">
+            <Button type="submit" variant="primary" className="w-100">
               Update
             </Button>
           </Form>

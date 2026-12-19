@@ -80,8 +80,8 @@ const ProductEditScreen = () => {
 
   return (
     <>
-      <Link to="/admin/productlist" className="btn btn-light my-3">
-        Go Back
+      <Link to="/admin/productlist" className="back-link">
+        Back to products
       </Link>
       <FormContainer>
         <h1>Edit Product</h1>
@@ -92,7 +92,7 @@ const ProductEditScreen = () => {
           <Message variant="danger">{error}</Message>
         ) : (
           <Form onSubmit={submitHandler}>
-            <Form.Group controlId="name" className="my-2">
+            <Form.Group controlId="name" className="mb-3">
               <Form.Label>Name</Form.Label>
               <Form.Control
                 type="text"
@@ -102,7 +102,7 @@ const ProductEditScreen = () => {
               ></Form.Control>
             </Form.Group>
 
-            <Form.Group controlId="price" className="my-2">
+            <Form.Group controlId="price" className="mb-3">
               <Form.Label>Price</Form.Label>
               <Form.Control
                 type="number"
@@ -112,7 +112,7 @@ const ProductEditScreen = () => {
               ></Form.Control>
             </Form.Group>
 
-            <Form.Group controlId="image" className="my-2">
+            <Form.Group controlId="image" className="mb-3">
               <Form.Label>Image</Form.Label>
               <Form.Control
                 type="text"
@@ -127,7 +127,7 @@ const ProductEditScreen = () => {
               ></Form.Control>
             </Form.Group>
             {loadingUpload && <Loader />}
-            <Form.Group controlId="brand" className="my-2">
+            <Form.Group controlId="brand" className="mb-3">
               <Form.Label>Brand</Form.Label>
               <Form.Control
                 type="text"
@@ -137,7 +137,7 @@ const ProductEditScreen = () => {
               ></Form.Control>
             </Form.Group>
 
-            <Form.Group controlId="category" className="my-2">
+            <Form.Group controlId="category" className="mb-3">
               <Form.Label>Category</Form.Label>
               <Form.Control
                 type="text"
@@ -147,7 +147,7 @@ const ProductEditScreen = () => {
               ></Form.Control>
             </Form.Group>
 
-            <Form.Group controlId="countInStock" className="my-2">
+            <Form.Group controlId="countInStock" className="mb-3">
               <Form.Label>CountInStock</Form.Label>
               <Form.Control
                 type="number"
@@ -157,7 +157,7 @@ const ProductEditScreen = () => {
               ></Form.Control>
             </Form.Group>
 
-            <Form.Group controlId="description" className="my-2">
+            <Form.Group controlId="description" className="mb-4">
               <Form.Label>Description</Form.Label>
               <Form.Control
                 type="text"
@@ -167,7 +167,7 @@ const ProductEditScreen = () => {
               ></Form.Control>
             </Form.Group>
 
-            <Button type="submit" variant="primary" className="my-2">
+            <Button type="submit" variant="primary" className="w-100">
               Update
             </Button>
           </Form>

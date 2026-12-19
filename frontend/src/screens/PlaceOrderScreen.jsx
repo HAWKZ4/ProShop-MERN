@@ -45,82 +45,88 @@ const PlaceOrderScreen = () => {
 
   return (
     <>
-      <h1>Place Order</h1>
       <CheckoutSteps step1 step2 step3 step4 />
-      <Row>
-        <Col md={8}>
-          <ListGroup variant="flush">
-            <ListGroup.Item>
-              <h2>Shipping</h2>
-              <p>
-                <strong>Address: </strong>
-                {cart.shippingAddress.address}, {""}
-                {cart.shippingAddress.city} {cart.shippingAddress.postalCode},{" "}
-                {cart.shippingAddress.country}{" "}
-              </p>
-            </ListGroup.Item>
+      <div className="page-header">
+        <h1>Place Order</h1>
+      </div>
+      <Row className="g-4">
+        <Col lg={8}>
+          <div className="order-panel">
+            <ListGroup variant="flush">
+              <ListGroup.Item>
+                <h2>Shipping</h2>
+                <p>
+                  <strong>Address: </strong>
+                  {cart.shippingAddress.address}, {""}
+                  {cart.shippingAddress.city} {cart.shippingAddress.postalCode},{" "}
+                  {cart.shippingAddress.country}{" "}
+                </p>
+              </ListGroup.Item>
 
-            <ListGroup.Item>
-              <h2>Payment Method</h2>
-              <strong>Method: </strong>
-              {cart.paymentMethod}
-            </ListGroup.Item>
+              <ListGroup.Item>
+                <h2>Payment Method</h2>
+                <strong>Method: </strong>
+                {cart.paymentMethod}
+              </ListGroup.Item>
 
-            <ListGroup.Item>
-              <h2>Order Items</h2>
-              {cart.cartItems.length === 0 ? (
-                <Message>Your cart is empty</Message>
-              ) : (
-                <ListGroup variant="flush">
-                  {cart.cartItems.map((item, index) => (
-                    <ListGroup.Item key={index}>
-                      <Row>
-                        <Col md={1}>
-                          <Image src={item.image} alt={item.name} fluid rounded />
-                        </Col>
-                        <Col>
-                          <Link to={`/products/${item.product}`}>{item.name}</Link>
-                        </Col>
-                        <Col md={4}>
-                          {item.qty} x ${item.price} = ${item.qty * item.price}
-                        </Col>
-                      </Row>
-                    </ListGroup.Item>
-                  ))}
-                </ListGroup>
-              )}
-            </ListGroup.Item>
-          </ListGroup>
+              <ListGroup.Item>
+                <h2>Order Items</h2>
+                {cart.cartItems.length === 0 ? (
+                  <Message>Your cart is empty</Message>
+                ) : (
+                  <ListGroup variant="flush">
+                    {cart.cartItems.map((item, index) => (
+                      <ListGroup.Item key={index}>
+                        <Row className="align-items-center g-3">
+                          <Col xs={3} md={2}>
+                            <Image src={item.image} alt={item.name} fluid rounded />
+                          </Col>
+                          <Col xs={9} md={6}>
+                            <Link to={`/products/${item.product}`} className="order-item-name">
+                              {item.name}
+                            </Link>
+                          </Col>
+                          <Col md={4} className="text-md-end">
+                            {item.qty} x ${item.price} = ${item.qty * item.price}
+                          </Col>
+                        </Row>
+                      </ListGroup.Item>
+                    ))}
+                  </ListGroup>
+                )}
+              </ListGroup.Item>
+            </ListGroup>
+          </div>
         </Col>
-        <Col md={4}>
-          <Card>
+        <Col lg={4}>
+          <Card className="summary-card">
             <ListGroup variant="flush">
               <ListGroup.Item>
                 <h2>Order Summary</h2>
               </ListGroup.Item>
               <ListGroup.Item>
-                <Row>
-                  <Col>Items:</Col>
-                  <Col>${cart.itemsPrice}</Col>
-                </Row>
+                <div className="summary-row">
+                  <span>Items</span>
+                  <span>${cart.itemsPrice}</span>
+                </div>
               </ListGroup.Item>
               <ListGroup.Item>
-                <Row>
-                  <Col>Shipping:</Col>
-                  <Col>${cart.shippingPrice}</Col>
-                </Row>
+                <div className="summary-row">
+                  <span>Shipping</span>
+                  <span>${cart.shippingPrice}</span>
+                </div>
               </ListGroup.Item>
               <ListGroup.Item>
-                <Row>
-                  <Col>Tax:</Col>
-                  <Col>${cart.taxPrice}</Col>
-                </Row>
+                <div className="summary-row">
+                  <span>Tax</span>
+                  <span>${cart.taxPrice}</span>
+                </div>
               </ListGroup.Item>
               <ListGroup.Item>
-                <Row>
-                  <Col>Total:</Col>
-                  <Col>${cart.totalPrice}</Col>
-                </Row>
+                <div className="summary-row summary-total">
+                  <span>Total</span>
+                  <span>${cart.totalPrice}</span>
+                </div>
               </ListGroup.Item>
               {error && (
                 <ListGroup.Item>{<Message variant="danter">{error}</Message>}</ListGroup.Item>
@@ -128,7 +134,7 @@ const PlaceOrderScreen = () => {
               <ListGroup.Item>
                 <Button
                   type="button"
-                  className="btn-block"
+                  className="w-100"
                   disabled={cart.cartItems.length === 0}
                   onClick={placeOrderHandler}
                 >

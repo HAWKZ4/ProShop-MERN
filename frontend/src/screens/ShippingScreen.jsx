@@ -25,11 +25,12 @@ const ShippingScreen = () => {
   };
 
   return (
-    <FormContainer>
+    <>
       <CheckoutSteps step1 step2 />
+      <FormContainer>
       <h1>Shipping</h1>
       <Form onSubmit={submitHandler}>
-        <Form.Group controlId="address" className="my-2">
+        <Form.Group controlId="address" className="mb-3">
           <Form.Label>Address</Form.Label>
           <Form.Control
             type="text"
@@ -39,7 +40,7 @@ const ShippingScreen = () => {
           ></Form.Control>
         </Form.Group>
 
-        <Form.Group controlId="city" className="my-2">
+        <Form.Group controlId="city" className="mb-3">
           <Form.Label>City</Form.Label>
           <Form.Control
             type="text"
@@ -49,7 +50,7 @@ const ShippingScreen = () => {
           ></Form.Control>
         </Form.Group>
 
-        <Form.Group controlId="postalCode" className="my-2">
+        <Form.Group controlId="postalCode" className="mb-3">
           <Form.Label>Postal Code</Form.Label>
           <Form.Control
             type="text"
@@ -59,7 +60,7 @@ const ShippingScreen = () => {
           ></Form.Control>
         </Form.Group>
 
-        <Form.Group controlId="country" className="my-2">
+        <Form.Group controlId="country" className="mb-4">
           <Form.Label>Country</Form.Label>
           <Form.Control
             type="text"
@@ -69,11 +70,12 @@ const ShippingScreen = () => {
           ></Form.Control>
         </Form.Group>
 
-        <Button type="submit" variant="primary" className="my-2">
+        <Button type="submit" variant="primary" className="w-100">
           Continue
         </Button>
       </Form>
-    </FormContainer>
+      </FormContainer>
+    </>
   );
 };
 

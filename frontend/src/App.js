@@ -2,21 +2,21 @@ import { Container } from "react-bootstrap";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { Outlet } from "react-router-dom";
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const App = () => {
   return (
-    <>
+    <div className="app-shell">
       <Header />
-      <main>
-        <Container>
+      <main className="app-main">
+        <Container className="app-container">
           <Outlet />
         </Container>
       </main>
       <Footer />
-      <ToastContainer />
-    </>
+      <ToastContainer position="top-right" autoClose={2500} />
+    </div>
   );
 };
 

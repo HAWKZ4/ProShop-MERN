@@ -32,9 +32,9 @@ const Header = () => {
   };
 
   return (
-    <header>
-      <Navbar bg="dark" variant="dark" expand="md" collapseOnSelect>
-        <Container>
+    <header className="app-header">
+      <Navbar expand="lg" collapseOnSelect className="app-navbar" variant="dark">
+        <Container className="app-container">
           <LinkContainer to="/">
             <Navbar.Brand>
               <img src={Logo} alt="ProShop" />
@@ -50,7 +50,7 @@ const Header = () => {
                   <FaShoppingCart />
                   Cart
                   {cartItems.length > 0 && (
-                    <Badge pill bg="success" style={{ marginLeft: "10px" }}>
+                    <Badge pill className="cart-badge">
                       {cartItems.reduce((a, c) => a + c.qty, 0)}
                     </Badge>
                   )}

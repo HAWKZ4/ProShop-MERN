@@ -44,7 +44,7 @@ const LoginScreen = () => {
       <h1>Sign In</h1>
 
       <Form onSubmit={submitHandler}>
-        <Form.Group controlId="email" className="my-3">
+        <Form.Group controlId="email" className="mb-3">
           <Form.Label>Email Address</Form.Label>
           <Form.Control
             type="email"
@@ -54,7 +54,7 @@ const LoginScreen = () => {
           ></Form.Control>
         </Form.Group>
 
-        <Form.Group controlId="password" className="my-3">
+        <Form.Group controlId="password" className="mb-4">
           <Form.Label>Password</Form.Label>
           <Form.Control
             type="password"
@@ -64,13 +64,13 @@ const LoginScreen = () => {
           ></Form.Control>
         </Form.Group>
 
-        <Button type="submit" variant="primary" className="mt-2" disabled={isLoading}>
+        <Button type="submit" variant="primary" className="w-100" disabled={isLoading}>
           Sign In
         </Button>
         {isLoading && <Loader />}
       </Form>
 
-      <Row className="py-3">
+      <Row className="auth-switch">
         <Col>
           New Customer?{" "}
           <Link to={redirect !== "/" ? `/register?redirect=${redirect}` : "/register"}>

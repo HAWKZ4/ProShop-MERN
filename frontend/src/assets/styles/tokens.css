@@ -1,0 +1,115 @@
+/* -------------------------------------------------------------------------- */
+/* Design tokens                                                              */
+/* Semantic values live on :root so a future [data-theme="dark"] layer can     */
+/* replace colors without rewriting component CSS. Dark Mode is not enabled.   */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  /* Color */
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef1f4;
+  --color-text: #1a1d21;
+  --color-text-muted: #5c6570;
+  --color-border: #e3e6ea;
+  --color-border-strong: #cfd5dc;
+  --color-header: #141a22;
+  --color-header-text: #f4f6f8;
+  --color-header-muted: rgba(244, 246, 248, 0.72);
+  --color-primary: #1f2a37;
+  --color-primary-hover: #141a22;
+  --color-primary-contrast: #ffffff;
+  --color-accent: #0f766e;
+  --color-accent-hover: #0d5f59;
+  --color-accent-soft: #e6f4f2;
+  --color-rating: #d97706;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+  --color-success: #0f766e;
+  --color-success-soft: #e6f4f2;
+  --color-warning: #b45309;
+  --color-warning-soft: #fff7ed;
+  --color-focus: #1f2a37;
+  --color-overlay: rgba(20, 26, 34, 0.56);
+
+  /* Typography */
+  --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.875rem;
+  --line-height-tight: 1.25;
+  --line-height-body: 1.55;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(20, 26, 34, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 26, 34, 0.08);
+
+  /* Layout */
+  --header-height: 68px;
+  --content-max: 1140px;
+  --control-height: 44px;
+  --transition-fast: 150ms ease;
+
+  /* Bootstrap mapping — keeps React-Bootstrap aligned with the tokens */
+  --bs-body-bg: var(--color-bg);
+  --bs-body-bg-rgb: 245, 246, 248;
+  --bs-body-color: var(--color-text);
+  --bs-body-color-rgb: 26, 29, 33;
+  --bs-body-font-family: var(--font-sans);
+  --bs-body-font-size: var(--font-size-md);
+  --bs-body-line-height: var(--line-height-body);
+  --bs-emphasis-color: var(--color-text);
+  --bs-secondary-color: var(--color-text-muted);
+  --bs-tertiary-bg: var(--color-surface-muted);
+  --bs-heading-color: var(--color-text);
+  --bs-link-color: var(--color-primary);
+  --bs-link-hover-color: var(--color-accent);
+  --bs-link-decoration: none;
+  --bs-border-color: var(--color-border);
+  --bs-border-radius: var(--radius-sm);
+  --bs-border-radius-sm: 6px;
+  --bs-border-radius-lg: var(--radius-md);
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 31, 42, 55;
+  --bs-success: var(--color-accent);
+  --bs-success-rgb: 15, 118, 110;
+  --bs-danger: var(--color-danger);
+  --bs-danger-rgb: 220, 38, 38;
+  --bs-warning: var(--color-rating);
+  --bs-light: var(--color-surface-muted);
+  --bs-dark: var(--color-header);
+  --bs-dark-rgb: 20, 26, 34;
+  --bs-focus-ring-color: rgba(31, 42, 55, 0.2);
+}
+
+/*
+  Future Dark Mode hook (not implemented):
+  [data-theme="dark"] {
+    --color-bg: ...;
+    --color-surface: ...;
+    --color-text: ...;
+  }
+*/

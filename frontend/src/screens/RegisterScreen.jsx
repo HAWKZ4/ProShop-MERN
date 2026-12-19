@@ -50,7 +50,7 @@ const RegisterScreen = () => {
       <h1>Sign Up</h1>
 
       <Form onSubmit={submitHandler}>
-        <Form.Group controlId="name" className="my-3">
+        <Form.Group controlId="name" className="mb-3">
           <Form.Label>Name</Form.Label>
           <Form.Control
             type="text"
@@ -60,7 +60,7 @@ const RegisterScreen = () => {
           ></Form.Control>
         </Form.Group>
 
-        <Form.Group controlId="email" className="my-3">
+        <Form.Group controlId="email" className="mb-3">
           <Form.Label>Email Address</Form.Label>
           <Form.Control
             type="email"
@@ -70,7 +70,7 @@ const RegisterScreen = () => {
           ></Form.Control>
         </Form.Group>
 
-        <Form.Group controlId="password" className="my-3">
+        <Form.Group controlId="password" className="mb-3">
           <Form.Label>Password</Form.Label>
           <Form.Control
             type="password"
@@ -80,7 +80,7 @@ const RegisterScreen = () => {
           ></Form.Control>
         </Form.Group>
 
-        <Form.Group controlId="confirmPassword" className="my-3">
+        <Form.Group controlId="confirmPassword" className="mb-4">
           <Form.Label>ConfirmPassword</Form.Label>
           <Form.Control
             type="password"
@@ -90,12 +90,12 @@ const RegisterScreen = () => {
           ></Form.Control>
         </Form.Group>
 
-        <Button type="submit" variant="primary" className="mt-2">
+        <Button type="submit" variant="primary" className="w-100">
           Register
         </Button>
       </Form>
 
-      <Row className="py-3">
+      <Row className="auth-switch">
         <Col>
           Already have an account?{" "}
           <Link to={redirect !== "/" ? `/login?redirect=${redirect}` : "/login"}>Register</Link>
