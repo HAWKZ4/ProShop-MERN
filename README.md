@@ -68,35 +68,34 @@ For administrators, the app offers detailed order management, user management, a
    cd ProShop-MERN
    ```
 
-2. **Install backend dependencies:**
+2. **Install root dependencies** (API packages live in the root `package.json`):
    ```sh
-   cd backend
    npm install
    ```
 
 3. **Install frontend dependencies:**
    ```sh
-   cd ../frontend
-   npm install
+   npm install --prefix frontend
    ```
 
 ## Usage
 
-1. **Run the backend server:**
-   ```sh
-   cd backend
-   npm run dev
-   ```
+From the repository root, start the API and the React app together:
 
-2. **Run the frontend server:**
-   ```sh
-   cd frontend
-   npm start
-   ```
+```sh
+npm run dev
+```
+
+That runs `npm run server` (`nodemon backend/server.js`) and `npm run client` (`npm start --prefix frontend`). To start them separately:
+
+```sh
+npm run server
+npm run client
+```
 
 ## Environment Variables
 
-Create a `.env` file in the root of the `backend` directory and add the following:
+Create a `.env` file in the repository root. The root scripts start Node from that directory, and `dotenv.config()` in `backend/server.js` loads `.env` from the current working directory.
 
 ```env
 NODE_ENV=development
@@ -108,11 +107,10 @@ PAYPAL_CLIENT_ID=your_paypal_client_id
 
 ## Seed Database
 
-To seed the database with sample users and products, run the following command:
+To seed the database with sample users and products, run this command from the repository root:
 
 ```sh
-cd backend
-npm run seeder
+npm run data:import
 ```
 
 This command will populate the database with sample data, providing a solid foundation for testing and development.

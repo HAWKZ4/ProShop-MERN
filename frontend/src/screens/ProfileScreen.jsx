@@ -27,7 +27,7 @@ const ProfileScreen = () => {
       setName(userInfo.name);
       setEmail(userInfo.email);
     }
-  }, [userInfo, userInfo.name, userInfo.email]);
+  }, [userInfo]);
 
   const submitHandler = async (e) => {
     e.preventDefault();
@@ -129,7 +129,7 @@ const ProfileScreen = () => {
                   </td>
                   <td>
                     {order.isDelivered ? (
-                      order.deilverdAt.subString(0, 10)
+                      order.deliveredAt.substring(0, 10)
                     ) : (
                       <FaTimes style={{ color: "red" }} />
                     )}
