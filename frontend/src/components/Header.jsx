@@ -5,6 +5,8 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useLogoutMutation } from "../slices/usersApiSlice";
 import { logout } from "../slices/authSlice";
+import { apiSlice } from "../slices/apiSlice";
+import { resetCart } from "../slices/cartSlice";
 import Logo from "../assets/logo.png";
 import SearchBox from "./SearchBox";
 
@@ -21,6 +23,8 @@ const Header = () => {
     try {
       await logoutApiCall().unwrap();
       dispatch(logout());
+      dispatch(apiSlice.util.resetApiState());
+      dispatch(resetCart());
       navigate("/login");
     } catch (err) {
       console.log(err);
