@@ -2,6 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          theme = localStorage.getItem("proshop-theme") === "dark" ? "dark" : "light";
+        } catch (e) {}
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.setAttribute("data-bs-theme", theme);
+        root.style.colorScheme = theme;
+      })();
+    </script>
+    <style>
+      html,
+      body {
+        background-color: #f5f6f8;
+      }
+      html[data-theme="dark"],
+      html[data-theme="dark"] body {
+        background-color: #161c24;
+      }
+    </style>
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#141A22" />

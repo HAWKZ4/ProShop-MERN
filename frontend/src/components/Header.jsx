@@ -9,6 +9,7 @@ import { apiSlice } from "../slices/apiSlice";
 import { resetCart } from "../slices/cartSlice";
 import Logo from "../assets/logo.png";
 import SearchBox from "./SearchBox";
+import ThemeToggle from "./ThemeToggle";
 
 const Header = () => {
   const { cartItems } = useSelector((state) => state.cart);
@@ -41,8 +42,11 @@ const Header = () => {
               ProShop
             </Navbar.Brand>
           </LinkContainer>
-          <Navbar.Toggle aria-controls="basic-navbar-nav" />
-          <Navbar.Collapse id="basic-navbar-nav">
+          <div className="header-toolbar order-lg-2">
+            <ThemeToggle />
+            <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          </div>
+          <Navbar.Collapse id="basic-navbar-nav" className="order-lg-1">
             <Nav className="ms-auto">
               <SearchBox />
               <LinkContainer to="/cart">

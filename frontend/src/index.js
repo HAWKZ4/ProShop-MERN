@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import "./assets/styles/bootstrap.custom.css";
 import "./assets/styles/tokens.css";
 import "./assets/styles/index.css";
+import { initTheme } from "./utils/theme";
 import App from "./App";
 import {
   createBrowserRouter,
@@ -31,6 +32,8 @@ import ProductListScreen from "./screens/admin/ProductListScreen";
 import ProductEditScreen from "./screens/admin/ProductEditScreen";
 import UserListScreen from "./screens/admin/UserListScreen";
 import UserEditScreen from "./screens/admin/UserEditScreen";
+
+initTheme();
 
 const router = createBrowserRouter(
   createRoutesFromElements(
