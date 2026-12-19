@@ -34,7 +34,7 @@ const UserListScreen = () => {
       {isLoading ? (
         <Loader />
       ) : error ? (
-        <Message variant="danger">{getErrorMessage(error)}</Message>
+        <Message variant="danger">{error?.data?.message || error.error}</Message>
       ) : (
         <div className="table-panel">
           <Table striped hover responsive>
